@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub高颜值万能音乐播放器</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{padding:50px 0;background:#f0f2f5;}
+        .music-player{max-width:380px;margin:0 auto;background:#2d3748;color:#fff;padding:30px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,0.2);text-align:center;}
+        .cover{width:180px;height:180px;border-radius:50%;object-fit:cover;margin:0 auto 20px;border:3px solid #4a5568;}
+        .song-info{margin-bottom:25px;}
+        .title{font-size:18px;font-weight:bold;margin-bottom:6px;}
+        .singer{font-size:14px;color:#a0aec0;}
+        .btn-group{margin:15px 0;}
+        button{background:#38b2ac;border:none;color:#fff;padding:9px 16px;border-radius:8px;margin:0 6px;cursor:pointer;transition:0.3s;}
+        button:hover{background:#319795;}
+        audio{width:100%;border-radius:8px;height:42px;outline:none;}
+        .local-upload{margin-top:20px;font-size:13px;color:#a0aec0;padding-top:15px;border-top:1px dashed #4a5568;}
+        input[type="file"]{margin-top:10px;color:#fff;}
+    </style>
+</head>
+<body>
+    <div class="music-player">
+        <!-- GitHub专用：封面图和HTML放同一文件夹，直接写文件名 -->
+        <img src="cover.jpg" class="cover" alt="音乐封面">
+        <div class="song-info">
+            <div class="title">默认歌曲</div>
+            <div class="singer">GitHub在线播放</div>
+        </div>
+        <div class="btn-group">
+            <button onclick="document.getElementById('music').play()">播放</button>
+            <button onclick="document.getElementById('music').pause()">暂停</button>
+            <button onclick="document.getElementById('music').volume=Math.min(1,document.getElementById('music').volume+0.1)">音量+</button>
+            <button onclick="document.getElementById('music').volume=Math.max(0,document.getElementById('music').volume-0.1)">音量-</button>
+        </div>
+        <!-- GitHub免改路径：音乐文件同目录直接写文件名，支持全格式 -->
+        <audio id="music" controls preload="metadata" loop>
+            <source src="music.mp3" type="audio/mpeg">
+            <source src="music.flac" type="audio/flac">
+            <source src="music.wav" type="audio/wav">
+            <source src="music.ogg" type="audio/ogg">
+            请更换Chrome浏览器
+        
+        <div class="local-upload">
+            本地全格式音乐上传播放
+            <input type="file" accept="audio/*" onchange="playLocal(this)">
+        </div>
+    </div>
+
+    <script>
+        // 本地任意格式音乐播放
+        function playLocal(obj){
+            const file = obj.files[0];
+            if(!file) return;
+            const url = URL.createObjectURL(file);
+            const audio = document.getElementById('music');
+            audio.src = url;
+            audio.play();
+            document.querySelector('.title').innerText = file.name.split('.')[0];
+            document.querySelector('.singer').innerText = '本地音乐';
+        }
+    </script>
+</body>
+</html>
